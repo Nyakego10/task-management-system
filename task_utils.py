@@ -53,15 +53,12 @@ def view_pending_tasks(tasks=tasks):
             print(f"Description: {task['description']}")
             print(f"Due Date: {task['due_date']}")
 
-
 def calculate_progress(tasks=tasks):
     if not tasks:
-        print("No tasks available.")
-        return 0
+        return 0.0
 
     completed = sum(1 for task in tasks if task["completed"])
 
     progress = (completed / len(tasks)) * 100
 
-    print(f"Your progress: {progress:.2f}%")
     return progress
